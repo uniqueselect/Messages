@@ -1,4 +1,4 @@
 /app/build/
 /.gradle/
-Unique-Select-Messages-*.apk
+/Unique-Select-Messages-*.apk
 *.apk.idsig
