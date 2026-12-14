@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0d1017">
+    <title>Messages</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-viewport">
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-5.5A7.5 7.5 0 1 1 20 11.5Z"></path><path d="M8 10h8M8 13.5h5"></path></svg></div>
+                <div><h1>Messages</h1><p>PRIVATE · ON DEVICE</p></div>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn theme-icon" id="btnTheme" aria-label="Choose theme color" title="Theme HEX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.2a2.2 2.2 0 0 0 1.5-3.8 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3c0-4.6-4-8.3-9-8.3Z"></path><circle cx="7.5" cy="11" r="1"></circle><circle cx="10" cy="7.5" r="1"></circle><circle cx="14.5" cy="7.5" r="1"></circle></svg></button>
+                <button class="icon-btn" id="btnAbout" aria-label="About and support" title="About &amp; support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"></circle><path d="M9.5 9a2.5 2.5 0 1 1 4.1 1.9c-.8.7-1.6 1.1-1.6 2.6M12 17.5h.01"></path></svg></button>
+                <button class="icon-btn" id="btnRefresh" aria-label="Sync inbox" title="Sync inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"></path><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"></path></svg></button>
+            </div>
+        </header>
+        <section class="status-card">
+            <div class="status-main"><strong id="unreadCount" class="unread-count accent-text">0</strong><div><span class="status-title">UNREAD MESSAGES</span><div id="deviceState" class="device-state">LOCAL SMS · NO INTERNET</div></div></div>
+            <button id="btnDefault" class="default-btn accent-outline">Set as default</button>
+        </section>
+        <section class="compose-card card">
+            <div class="section-heading"><div><span class="section-label">QUICK COMPOSE</span><span class="section-hint"> · SMS</span></div><div class="sim-control"><label for="composeSim">SIM</label><select id="composeSim" class="sim-select" aria-label="Select SIM for new SMS"><option value="unavailable">Loading SIMs…</option></select></div></div>
+            <form id="composeForm" autocomplete="off">
+                <label class="input-wrap recipient-wrap"><span class="input-prefix">TO</span><input id="recipient" type="tel" inputmode="tel" placeholder="Phone number" aria-label="Recipient phone number"></label>
+                <div class="compose-row"><textarea id="composeBody" rows="2" maxlength="1600" placeholder="Write a message…" aria-label="Message text"></textarea><button class="send-btn accent-fill" type="submit" aria-label="Send SMS" title="Send SMS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7Z"></path><path d="M22 2 11 13"></path></svg></button></div>
+            </form>
+            <div id="composeHint" class="compose-hint">Carrier service is needed to send SMS.</div>
+        </section>
+        <section class="conversations-card card">
+            <div class="section-heading conversations-heading"><div><span class="section-label">RECENT CONVERSATIONS</span><span id="conversationCount" class="count-chip">0</span></div><button id="btnAll" class="all-btn accent-text">All messages <span aria-hidden="true">›</span></button></div>
+            <div id="conversationList" class="conversation-list"><div class="empty-state"><div class="empty-icon">⌑</div><div>Your conversations appear here.</div></div></div>
+        </section>
+        <footer class="app-footer"><span class="footer-lock">●</span><span>SMS STORED ON THIS DEVICE</span><span class="footer-dot">·</span><span>NO CLOUD SYNC</span></footer>
+    </div>
+    <div id="overlay" class="overlay" aria-hidden="true">
+        <section id="themePanel" class="modal-card theme-modal" role="dialog" aria-modal="true" aria-labelledby="themeTitle">
+            <div class="modal-header"><div><span class="modal-mark accent-text">◈</span><span id="themeTitle" class="modal-title">Theme color</span></div><button class="close-btn" data-close aria-label="Close">×</button></div>
+            <p class="modal-copy">Choose any six-digit HEX accent for Messages.</p>
+            <label class="field-label" for="themeHex">ACCENT COLOR · #RRGGBB</label>
+            <div class="theme-input-row"><div id="themePreview" class="theme-preview"></div><input id="themeHex" class="theme-hex" type="text" value="#FFB76B" maxlength="7" autocapitalize="characters" spellcheck="false" aria-label="Theme HEX color"></div>
+            <div id="themeError" class="field-error"></div>
+            <div class="modal-actions"><button id="btnThemeReset" class="secondary-btn">Copper default</button><button id="btnThemeApply" class="primary-btn accent-fill">Apply color</button></div>
+        </section>
+        <section id="aboutPanel" class="modal-card about-modal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+            <div class="modal-header"><div><span class="modal-mark accent-text">◌</span><span id="aboutTitle" class="modal-title">About &amp; support</span></div><button class="close-btn" data-close aria-label="Close">×</button></div>
+            <div class="about-identity"><div class="about-app-icon accent-fill">M</div><div><h2>Messages</h2><p>By <strong>Unique Select</strong></p><span class="version-chip">VERSION 1.4 · SMS</span></div></div>
+            <p class="about-copy">A simple SMS inbox that keeps message data on your device. It has no account, cloud sync, or in-app internet access. A carrier connection is needed to send and receive SMS. Choose an active SIM for each message; Phone permission is used to list active SIMs. MMS media is not supported.</p>
+            <div class="support-title">Support Unique Select</div>
+            <label class="field-label" for="coin">CHOOSE A NETWORK</label>
+            <select id="coin" class="coin-select"><option value="btc">Bitcoin (BTC · Native SegWit)</option><option value="bnb">BNB Smart Chain (BEP20)</option><option value="polygon">Polygon (POL / MATIC)</option><option value="ethereum">Ethereum (ERC20)</option><option value="usdc">USDC · Ethereum / Polygon / BNB Chain</option><option value="usdt">USDT · Ethereum / Polygon / BNB Chain</option></select>
+            <div class="address-card"><div id="networkLabel" class="network-label">BTC Network (Native SegWit)</div><div id="walletAddress" class="wallet-address"></div><button id="btnCopy" class="copy-address">▢ <span>Copy address</span></button></div>
+            <p class="network-note">Check the selected network before sending.</p>
+            <div class="modal-actions"><button id="btnGithub" class="secondary-btn">Messages repository</button><button class="primary-btn accent-fill" data-close>Done</button></div>
+        </section>
+        <section id="allPanel" class="modal-card list-modal" role="dialog" aria-modal="true" aria-labelledby="allTitle">
+            <div class="modal-header"><div><span class="modal-mark accent-text">▤</span><span id="allTitle" class="modal-title">All conversations</span></div><button class="close-btn" data-close aria-label="Close">×</button></div>
+            <div id="allConversationList" class="modal-conversation-list"></div>
+            <div class="modal-actions"><span></span><button class="primary-btn accent-fill" data-close>Done</button></div>
+        </section>
+        <section id="threadPanel" class="modal-card thread-modal" role="dialog" aria-modal="true" aria-labelledby="threadTitle">
+            <div class="modal-header"><div><span class="modal-mark accent-text">◌</span><div class="thread-heading"><span id="threadTitle" class="modal-title">Conversation</span><span id="threadSubtitle" class="thread-subtitle"></span></div></div><button class="close-btn" data-close aria-label="Close">×</button></div>
+            <div id="threadMessages" class="thread-messages"></div>
+            <form id="replyForm" class="reply-form"><select id="threadSim" class="sim-select thread-sim-select" aria-label="Select SIM for reply"><option value="unavailable">Loading SIMs…</option></select><textarea id="replyBody" rows="1" maxlength="1600" placeholder="Write a reply…" aria-label="Reply message"></textarea><button class="send-btn accent-fill" type="submit" aria-label="Send reply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7Z"></path><path d="M22 2 11 13"></path></svg></button></form>
+        </section>
+        <section id="toast" class="toast" role="status"></section>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

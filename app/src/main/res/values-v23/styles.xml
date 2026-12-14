@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.Messages" parent="@style/Theme.Messages.Base">
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

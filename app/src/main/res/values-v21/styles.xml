@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.Messages.Base" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#FFB76B</item>
+        <item name="android:windowBackground">#0D1017</item>
+        <item name="android:statusBarColor">#0D1017</item>
+        <item name="android:navigationBarColor">#0D1017</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="Theme.Messages" parent="@style/Theme.Messages.Base" />
+</resources>

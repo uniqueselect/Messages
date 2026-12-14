@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Messages" parent="android:style/Theme.Holo.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">#0D1017</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>
