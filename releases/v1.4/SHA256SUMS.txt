@@ -1,0 +1,2 @@
+356a7a3966dc3c028eb1ba948961fb407a0c17ccc1c52fe4b8d595fe8f7dc4a3  releases/v1.4/Unique-Select-Messages-v1.4.apk
+78e26d8cbc4d43b60a71cc5ca68265f25fa783d687a253e2e345c4df1e6d95b7  releases/v1.4/Unique-Select-Messages-v1.4-source.zip
